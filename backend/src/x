@@ -1,0 +1,8 @@
+  console.log(bodyData)
+  const { title, header, url}= bodyData
+  const image= bodyData["img"] as File
+  const arrayBuffer = await image.arrayBuffer()
+  const base64 = encodeBase64(arrayBuffer)
+  const uploaded = await cloudinary.uploader.upload(`data:image/jpeg;base64,${base64}`,{resource_type:"image"})
+  console.log(base64)
+  console.log(c.req)
